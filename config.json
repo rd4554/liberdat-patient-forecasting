@@ -1,0 +1,109 @@
+{
+  "project": {
+    "name": "Liberdat Patient Activity Forecasting",
+    "version": "1.0",
+    "description": "Forecast daily step counts using clinical and mobility data",
+    "author": "Liberdat B.V."
+  },
+  
+  "data": {
+    "timeseries_file": "data/timeseries-data.json",
+    "categorical_file": "data/categorical-data.json",
+    "output_dir": "output",
+    "sample_data": false
+  },
+  
+  "preprocessing": {
+    "timezone": "UTC",
+    "validate_constant_metric": true,
+    "fill_missing_days": true,
+    "fill_method": "zero"
+  },
+  
+  "features": {
+    "temporal": [
+      "day_of_week",
+      "week_of_year",
+      "month",
+      "quarter",
+      "day_of_month",
+      "day_is_encoded"
+    ],
+    "lag_days": [1, 7, 30],
+    "rolling_windows": [7, 14, 30],
+    "include_rolling_std": true
+  },
+  
+  "baseline_model": {
+    "type": "SARIMA",
+    "order": [1, 1, 1],
+    "seasonal_order": [1, 1, 1, 7],
+    "train_test_split": 0.8,
+    "max_iterations": 200
+  },
+  
+  "multivariate_model": {
+    "primary": "EBM",
+    "fallback": "XGBoost",
+    "ebm_config": {
+      "max_bins": 256,
+      "interactions": 10,
+      "outer_bags": 16,
+      "inner_bags": 8,
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "min_samples_leaf": 2
+    },
+    "xgboost_config": {
+      "n_estimators": 200,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "early_stopping_rounds": 20
+    }
+  },
+  
+  "explainability": {
+    "feature_importance_top_n": 15,
+    "shap_sample_size": 100,
+    "plot_feature_importance": true,
+    "plot_shap_summary": true
+  },
+  
+  "forecasting": {
+    "forecast_horizon": 365,
+    "rolling_trend_window": 30,
+    "confidence_interval": 95,
+    "forecast_frequency": "D"
+  },
+  
+  "aws": {
+    "enabled": true,
+    "s3_bucket": "liberdat-forecasts",
+    "s3_prefix": "forecasts/2025",
+    "use_iam_role": true,
+    "use_env_variables": false,
+    "use_secrets_manager": false,
+    "encryption": "AES256",
+    "enable_versioning": true,
+    "enable_logging": true,
+    "region": "us-east-1"
+  },
+  
+  "validation": {
+    "run_validation": true,
+    "check_forecast_consistency": true,
+    "check_model_artifacts": true,
+    "min_forecast_rows": 365,
+    "max_rmse_threshold": 1000,
+    "min_r2_threshold": 0.2
+  },
+  
+  "performance": {
+    "random_seed": 42,
+    "n_jobs": -1,
+    "gpu_enabled": false,
+    "verbose": 1
+  }
+}

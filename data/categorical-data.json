@@ -1,0 +1,76 @@
+{
+  "demographics": {
+    "gender": "M",
+    "birthYear": 1985,
+    "disease": "Multiple_Sclerosis"
+  },
+  "therapies": [
+    {
+      "therapyId": "therapy_001",
+      "name": "Interferon_Beta",
+      "startDate": "2023-06-01",
+      "endDate": "2024-12-31",
+      "stopReason": null
+    },
+    {
+      "therapyId": "therapy_002",
+      "name": "Physical_Therapy",
+      "startDate": "2024-01-15",
+      "endDate": null,
+      "stopReason": null
+    }
+  ],
+  "sideEffects": [
+    {
+      "sideEffectId": "side_001",
+      "description": "Fatigue",
+      "intensity": 3,
+      "startDate": "2023-06-15",
+      "endDate": "2024-02-20"
+    },
+    {
+      "sideEffectId": "side_002",
+      "description": "Flu_like_symptoms",
+      "intensity": 2,
+      "startDate": "2024-01-10",
+      "endDate": null
+    }
+  ],
+  "diagnoses": [
+    {
+      "diagnosisOptionsId": "diag_001",
+      "condition": "Relapsing_Remitting_MS",
+      "startDate": "2020-01-01",
+      "endDate": null
+    },
+    {
+      "diagnosisOptionsId": "diag_002",
+      "condition": "Spasticity",
+      "startDate": "2021-06-15",
+      "endDate": null
+    }
+  ],
+  "events": [
+    {
+      "eventId": "event_001",
+      "event": "RELAPSE",
+      "startDate": "2023-05-10",
+      "endDate": "2023-06-05",
+      "severity": "moderate"
+    },
+    {
+      "eventId": "event_002",
+      "event": "RELAPSE",
+      "startDate": "2024-10-20",
+      "endDate": "2024-11-10",
+      "severity": "mild"
+    },
+    {
+      "eventId": "event_003",
+      "event": "HOSPITALIZATION",
+      "startDate": "2023-05-10",
+      "endDate": "2023-05-15",
+      "severity": "moderate"
+    }
+  ]
+}
